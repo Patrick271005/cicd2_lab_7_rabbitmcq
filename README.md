@@ -1,0 +1,1 @@
+# cicd2_lab_7_rabbitmcq
