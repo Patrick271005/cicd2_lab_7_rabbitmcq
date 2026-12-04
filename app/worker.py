@@ -26,7 +26,7 @@ async def main():
                     order = json.loads(message.body.decode())
                     print(f"Received order {order['order_id']}")
                     await asyncio.sleep(12)  # simulate work
-                    print(f"Processed: {order['quantity']} x {order['product']}")
+                    print(f"Processed: {order['quantity']} x {order['product']} ({order['delivery_method']}) ")
 
 
 if __name__ == "__main__":
