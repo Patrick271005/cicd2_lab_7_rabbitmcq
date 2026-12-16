@@ -19,3 +19,23 @@ Two consumers and Unack could get to 2 as each worker could hold one unack
 The connection was closed so RabbitMQ just passed it to the next available worker. It can be delivered twice as the first one was never ack
 ### 9. In your own words, what does an event loop do while an async function is awaiting a network operation?
 It pauses the routine, Runs anything available at the time and then resumes the routine when its results are ready
+
+# cicd2_lab_8_rabbitmcq_fanout
+ In Codespaces the Management UI showed "Not found" on exchange and queue detail pages for the default `/` virtual host, because the Codespaces proxy alters the encoded `%2F` in the URL. I created a `lab8` virtual host and set `RABBIT_URL=amqp://labuser:labpass@localhost:5672/lab8` in `.env` for this lab.
+## Screenshots
+### Fanout – two subscriber queues
+![Fanout queues](screenshots/queues.png)
+### Topic exchange bindings
+![Topic bindings](screenshots/binding.png)
+## Questions
+### 1. What is the difference between two consumers sharing one queue and two subscriber queues bound to a fanout exchange?
+The consumers compete for the same message where with fanout they both get a copy of the message 
+### 2. When Analytics was stopped, what happened to its Ready count and to Notification processing?
+Analytics ready went to 1 as it was waiting to be started again  but  notifictaion kept processing. 
+### 3. What is the difference between order.* and order.#? Give an example that matches one but not the other.
+* matches one word while # matches zero or all words
+### 4. Why did the event_listener.py program work for different queues without new Python code?
+The que name is passed as a cli argument while the exchange bindings in RabbitMQ decide which messages reach what queue so listner only needs to know what queue to read
+### 5. What is a poison message, and why does dead lettering require a configured route?
+A Poisoned messages fails every time it is sent so retyring doesnt help. Dead lettering requires a configured route so that the the rejected message is discarded once it fails.
+
